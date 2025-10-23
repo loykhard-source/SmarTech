@@ -4,16 +4,47 @@
  */
 package SmarTech.SmarTech.model;
 
+import jakarta.persistence.*;
+import lombok.*;
+
 /**
  *
  * @author kevin
  */
+@AllArgsConstructor
+@NoArgsConstructor
+@Setter
+@Getter
+@Entity
+@Table(name = "producto")
 public class Productos {
-    private int idProducto;
-    private String nombreProducto,
-            descripcionProducto;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idProducto;
+
+    @ManyToOne
+    @JoinColumn(name = "categoria_id", nullable = false)
+    private Categoria categoria;
+    
+    @Column(length = 100, nullable = false)
+    private String nombreProducto;
+
+    @Column(length = 255)
+    private String descripcionProducto;
+
+    @Column(nullable = false)
     private double precioProducto;
+
+    @Column(nullable = false)
     private int descuentoProducto;
+
+    @Column(length = 100)
     private String imeiSerieProducto;
-    private int garantiaProducto, estadoProducto; 
+
+    @Column(nullable = false)
+    private int garantiaProducto;
+
+    @Column(nullable = false)
+    private int estadoProducto;
 }

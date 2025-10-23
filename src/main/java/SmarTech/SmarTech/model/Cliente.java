@@ -4,17 +4,9 @@
  */
 package SmarTech.SmarTech.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import java.sql.Date;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
+import jakarta.persistence.*;
+import java.util.Date;
+import lombok.*;
 /**
  *
  * @author kevin
@@ -29,13 +21,31 @@ public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idCliente;
-    private String nombreCliente,
-            apellidoCliente,
-            correoCliente,
-            telefonoCliente,
-            direccionCliente,
-            contraseñaCliente;
-    private int esInvitado, acatualziaContraseñaCliente;
-    private Date fechaReesgitroCliente;
+    private Long idCliente;
+
+    @Column(length = 100, nullable = false)
+    private String nombreCliente;
+
+    @Column(length = 100, nullable = false)
+    private String apellidoCliente;
+
+    @Column(length = 120, unique = true, nullable = false)
+    private String correoCliente;
+
+    @Column(length = 20)
+    private String telefonoCliente;
+
+    @Column(length = 255)
+    private String direccionCliente;
+
+    @Column(name = "contrasenaCliente", nullable = false)
+    private String contrasenaCliente;
+
+    private int esInvitado;
+
+    private int actualizaContrasenaCliente;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(nullable = false)
+    private Date fechaRegistroCliente;
 }

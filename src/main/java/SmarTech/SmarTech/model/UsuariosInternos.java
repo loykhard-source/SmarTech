@@ -4,15 +4,8 @@
  */
 package SmarTech.SmarTech.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.persistence.*;
+import lombok.*;
 
 /**
  *
@@ -23,15 +16,22 @@ import lombok.Setter;
 @Setter
 @Getter
 @Entity
-@Table(name = "usuariosInternos")
+@Table(name = "usuarios_internos")
 public class UsuariosInternos {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idUsuarioInterno;
-    private String nombreCompletoUsuario,
-            usuario,
-            contraseñaUsuario,
-            rolUsuario;
+    private Long idUsuarioInterno;
 
+    @Column(length = 100, nullable = false)
+    private String nombreCompletoUsuario;
+
+    @Column(length = 50, nullable = false, unique = true)
+    private String usuario;
+
+    @Column(name = "contrasenaUsuario", nullable = false)
+    private String contrasenaUsuario;
+
+    @Column(length = 30, nullable = false)
+    private String rolUsuario;
 }
